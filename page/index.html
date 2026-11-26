@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Laboratório prático sobre Amazon EC2, AMI, Elastic Load Balancing e Auto Scaling na AWS.">
+    <title>Lab 175 - Utilizando Auto Scaling na AWS</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <a href="#" class="logo">AWS <span>LABS</span></a>
+            <span class="lab-number">LAB 175</span>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <span class="eyebrow">COMPUTAÇÃO EM NUVEM</span>
+            <h1>Utilizando Auto Scaling na AWS</h1>
+            <p class="subtitle">Criação de uma infraestrutura web escalável utilizando Amazon EC2, AMI, Elastic Load Balancing e Auto Scaling.</p>
+            <div class="tags">
+                <span>Amazon EC2</span>
+                <span>Auto Scaling</span>
+                <span>Load Balancer</span>
+                <span>AWS CLI</span>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div class="section-heading">
+                <span class="section-label">01 - VISÃO GERAL</span>
+                <h2>Objetivo do laboratório</h2>
+            </div>
+            <p>
+                Criar uma infraestrutura capaz de distribuir o tráfego entre instâncias EC2
+                e ajustar automaticamente a capacidade computacional conforme a demanda.
+                O ambiente utiliza uma AMI personalizada, um Application Load Balancer e
+                um Auto Scaling Group distribuído em duas Availability Zones.
+            </p>
+        </section>
+
+        <section class="content-section">
+            <div class="section-heading">
+                <span class="section-label">02 - ARQUITETURA</span>
+                <h2>Componentes utilizados</h2>
+            </div>
+            <div class="architecture">
+                <div class="architecture-item">
+                    <span class="architecture-icon">🌐</span>
+                    <h3>Application Load Balancer</h3>
+                    <p>Recebe as requisições e distribui o tráfego.</p>
+                </div>
+                <div class="architecture-item">
+                    <span class="architecture-icon">⚙️</span>
+                    <h3>Auto Scaling Group</h3>
+                    <p>Gerencia a quantidade de instâncias EC2 conforme a demanda.</p>
+                </div>
+                <div class="architecture-item">
+                    <span class="architecture-icon">🖥️</span>
+                    <h3>Amazon EC2</h3>
+                    <p>Executa os servidores web em sub-redes privadas.</p>
+                </div>
+                <div class="architecture-item">
+                    <span class="architecture-icon">📦</span>
+                    <h3>AMI personalizada</h3>
+                    <p>Serve como imagem-base para novas instâncias.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div class="section-heading">
+                <span class="section-label">03 - CONFIGURAÇÃO</span>
+                <h2>Parâmetros do Auto Scaling</h2>
+            </div>
+            <div class="capacity">
+                <div class="capacity-item">
+                    <span class="capacity-value">2</span>
+                    <span class="capacity-label">Mínimo</span>
+                </div>
+                <div class="capacity-item">
+                    <span class="capacity-value">2</span>
+                    <span class="capacity-label">Desejado</span>
+                </div>
+                <div class="capacity-item">
+                    <span class="capacity-value">4</span>
+                    <span class="capacity-label">Máximo</span>
+                </div>
+                <div class="capacity-item">
+                    <span class="capacity-value">50%</span>
+                    <span class="capacity-label">CPU alvo</span>
+                </div>
+            </div>
+            <p class="note">
+                A política Target Tracking utiliza a média de utilização da CPU como
+                referência para ajustar automaticamente a capacidade do grupo.
+            </p>
+        </section>
+
+        <section class="content-section">
+            <div class="section-heading">
+                <span class="section-label">04 - RESULTADO</span>
+                <h2>Teste de escalabilidade</h2>
+            </div>
+            <p>
+                Após o início do teste de carga na aplicação web, o Auto Scaling
+                identificou o aumento da utilização de CPU e iniciou a criação de
+                uma nova instância EC2, demonstrando o escalonamento horizontal.
+            </p>
+        </section>
+
+        <section class="flashcards-section">
+            <div class="section-heading centered">
+                <span class="section-label">05 - REVISÃO</span>
+                <h2>Flashcards interativos</h2>
+                <p>Teste seus conhecimentos sobre os principais conceitos deste laboratório.</p>
+            </div>
+
+            <div class="flashcard" id="flashcard">
+                <span class="card-counter" id="card-counter">01 / 08</span>
+                <span class="card-label">PERGUNTA</span>
+                <h3 id="card-question">Qual é a função de uma AMI na AWS?</h3>
+                <div class="card-answer" id="card-answer" hidden>
+                    Uma AMI (Amazon Machine Image) é um modelo utilizado para iniciar
+                    instâncias EC2 com um sistema operacional e configurações previamente definidas.
+                </div>
+                <button class="answer-button" id="answer-button" type="button">Mostrar resposta</button>
+            </div>
+
+            <div class="flashcard-controls">
+                <button class="nav-button" id="previous-button" type="button" disabled>← Anterior</button>
+                <button class="nav-button primary" id="next-button" type="button">Próximo →</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>Lab 175 - Utilizando Auto Scaling na AWS (Linux)</p>
+            <p>Formação em Computação em Nuvem AWS re/Start - Escola da Nuvem</p>
+        </div>
+    </footer>
+
+    <script>
+        const flashcards = [
+            {
+                question: "Qual é a função de uma AMI na AWS?",
+                answer: "Uma AMI (Amazon Machine Image) é um modelo utilizado para iniciar instâncias EC2 com um sistema operacional e configurações previamente definidas."
+            },
+            {
+                question: "Por que criar uma AMI personalizada neste laboratório?",
+                answer: "Para utilizar a configuração do servidor WebServer como imagem-base na criação automática de novas instâncias pelo Auto Scaling."
+            },
+            {
+                question: "Qual é a função de um Application Load Balancer?",
+                answer: "Distribuir as requisições recebidas entre os destinos registrados, como as instâncias EC2 de um Target Group."
+            },
+            {
+                question: "O que é um Launch Template?",
+                answer: "É um modelo que reúne parâmetros para iniciar instâncias EC2, como AMI, tipo de instância e configurações de rede e segurança."
+            },
+            {
+                question: "O que faz um Auto Scaling Group?",
+                answer: "Gerencia um conjunto de instâncias EC2 e ajusta sua quantidade de acordo com a capacidade definida e as políticas de escalabilidade."
+            },
+            {
+                question: "Qual é a diferença entre scale out e scale in?",
+                answer: "Scale out aumenta a quantidade de instâncias para atender à demanda. Scale in reduz a quantidade quando a capacidade adicional não é mais necessária."
+            },
+            {
+                question: "O que é uma política Target Tracking?",
+                answer: "É uma política de escalabilidade que ajusta automaticamente a capacidade para manter uma métrica próxima de um valor-alvo, como 50% de utilização média da CPU."
+            },
+            {
+                question: "Qual é a função do health check do Elastic Load Balancing?",
+                answer: "Verificar a saúde das instâncias registradas no balanceador, permitindo identificar destinos que não estão respondendo corretamente."
+            }
+        ];
+
+        let currentCard = 0;
+
+        const questionElement = document.getElementById("card-question");
+        const answerElement = document.getElementById("card-answer");
+        const counterElement = document.getElementById("card-counter");
+        const answerButton = document.getElementById("answer-button");
+        const previousButton = document.getElementById("previous-button");
+        const nextButton = document.getElementById("next-button");
+
+        function renderCard() {
+            const card = flashcards[currentCard];
+            questionElement.textContent = card.question;
+            answerElement.textContent = card.answer;
+            answerElement.hidden = true;
+            answerButton.textContent = "Mostrar resposta";
+            counterElement.textContent =
+                String(currentCard + 1).padStart(2, "0") + " / " +
+                String(flashcards.length).padStart(2, "0");
+
+            previousButton.disabled = currentCard === 0;
+            nextButton.disabled = currentCard === flashcards.length - 1;
+        }
+
+        answerButton.addEventListener("click", () => {
+            answerElement.hidden = !answerElement.hidden;
+            answerButton.textContent = answerElement.hidden
+                ? "Mostrar resposta"
+                : "Ocultar resposta";
+        });
+
+        previousButton.addEventListener("click", () => {
+            if (currentCard > 0) {
+                currentCard--;
+                renderCard();
+            }
+        });
+
+        nextButton.addEventListener("click", () => {
+            if (currentCard < flashcards.length - 1) {
+                currentCard++;
+                renderCard();
+            }
+        });
+
+        renderCard();
+    </script>
+</body>
+</html>
