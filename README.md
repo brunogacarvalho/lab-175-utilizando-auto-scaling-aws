@@ -1,4 +1,4 @@
-# Lab 175 - Utilizando Auto Scaling na AWS (Linux)
+# Lab 12 - Lab 175 - Utilizando Auto Scaling na AWS (Linux)
 
 ## Visão geral
 
